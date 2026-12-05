@@ -66,7 +66,3 @@ console.log(optimum("Gikondo", "Kimisagara"));
 
 //add a way to include data to networks
 //add a way to access data using optimum. 
-
-
-
-
