@@ -62,7 +62,11 @@ function optimum(start, goal){
 
     return `Unable to calibrate a bus transport link from ${start} to ${goal}.`
 }
-console.log(optimum("Gikondo", "Kuryanyuma"));
+console.log(optimum("Gikondo", "Kimisagara"));
+
+//add a way to include data to networks
+//add a way to access data using optimum. 
+
 
 
 
