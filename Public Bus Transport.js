@@ -37,7 +37,7 @@ function sortRoads(input){
 }
 
 let outPutPrint = sortRoads(networks); 
-//console.log(outPutPrint); 
+
 
 function optimum(start, goal){
     let queue = [[start]];
@@ -62,7 +62,49 @@ function optimum(start, goal){
 
     return `Unable to calibrate a bus transport link from ${start} to ${goal}.`
 }
-console.log(optimum("Gikondo", "Kimisagara"));
 
-//add a way to include data to networks
+
+
 //add a way to access data using optimum. 
+
+let checkButton = document.getElementById('checkButton'); 
+let fromSearch = document.getElementById('fromSearch'); 
+let toSearch = document.getElementById('toSearch'); 
+
+let addButton = document.getElementById('addButton'); 
+let fromEntry = document.getElementById('fromEntry'); 
+let toEntry = document.getElementById('toEntry'); 
+
+function addToNetworks(){
+    if (fromEntry.value.trim() === '' || toEntry.value.trim() === ''){
+        alert('Add in these fields please.'); 
+       
+    }
+
+    else {
+         networks.unshift(`${fromEntry.value.}-${toEntry.value}`); 
+         fromEntry.value = '';
+         toEntry.value = ''; 
+
+         
+         //bring in a regex that suggests amd checks if it is really a new route. 
+    }  
+
+}
+
+function checker(){
+     if (fromSearch.value.trim() === '' || toSearch.value.trim() === ''){
+        alert('Add in these fields please.');  
+        fromSearch.value = '';
+        toSearch.value = '';  
+    }
+
+    try {
+        alert(optimum(fromSearch.value,toSearch.value));
+    }
+    catch {alert("can't find the routes, wait for the regex")} 
+}
+
+addButton.addEventListener('click', addToNetworks); 
+checkButton.addEventListener('click', checker)
+
