@@ -37,6 +37,7 @@ function sortRoads(input){
 }
 
 let outPutPrint = sortRoads(networks); 
+let addressList = Object.keys(outPutPrint); 
 
 
 function optimum(start, goal){
@@ -54,7 +55,7 @@ function optimum(start, goal){
         if (!linked.has(lastItem)){
             linked.add(lastItem); 
 
-            for (let x of outPutPrint[lastItem]){
+            for (let x of outPutPrint[lastItem] || []){
                 queue.push([...path,x])
             }
         }
@@ -65,10 +66,11 @@ function optimum(start, goal){
 
 
 
-//add a way to access data using optimum. 
+
 
 let checkButton = document.getElementById('checkButton'); 
 let fromSearch = document.getElementById('fromSearch'); 
+let fromSearchSuggestions = document.getElementById('fromSearchSuggestions');
 let toSearch = document.getElementById('toSearch'); 
 
 let addButton = document.getElementById('addButton'); 
@@ -81,30 +83,69 @@ function addToNetworks(){
        
     }
 
-    else {
-         networks.unshift(`${fromEntry.value.}-${toEntry.value}`); 
+    
+         networks.unshift(`${fromEntry.value.trim()}-${toEntry.value.trim()}`); 
+         
+           outPutPrint = sortRoads(networks);
+    addressList = Object.keys(outPutPrint);
+         
          fromEntry.value = '';
          toEntry.value = ''; 
 
-         
-         //bring in a regex that suggests amd checks if it is really a new route. 
-    }  
 
 }
 
 function checker(){
      if (fromSearch.value.trim() === '' || toSearch.value.trim() === ''){
         alert('Add in these fields please.');  
-        fromSearch.value = '';
-        toSearch.value = '';  
-    }
+        return;}
 
     try {
         alert(optimum(fromSearch.value,toSearch.value));
+        
     }
     catch {alert("can't find the routes, wait for the regex")} 
 }
 
+function innerBrowser(){
+    const value = fromSearch.value.toLowerCase(); 
+    fromSearchSuggestions.innerHTML =''; 
+
+    if (!value) {
+        fromSearchSuggestions.classList.remove('show');
+        return; 
+    }
+
+    const filtered = addressList.filter(item =>
+        item.toLowerCase().includes(value)
+    );
+
+    filtered.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item; 
+
+        li.addEventListener('click', function (){
+            fromSearch.value = item;
+            fromSearchSuggestions.classList.remove('show')
+        });
+        fromSearchSuggestions.appendChild(li);
+    });
+
+    fromSearchSuggestions.classList.toggle('show', filtered.length > 0)
+
+   
+
+}
+
+ document.addEventListener('click', function (event) {
+        if(!event.target.closest(".autocomplete")){
+            fromSearchSuggestions.classList.remove("show")
+        }
+    })
+
 addButton.addEventListener('click', addToNetworks); 
-checkButton.addEventListener('click', checker)
+checkButton.addEventListener('click', checker); 
+fromSearch.addEventListener('input', innerBrowser); 
+
+
 
